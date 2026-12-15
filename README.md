@@ -4,6 +4,8 @@ A virtual university campus where AI students and a lecturer walk around, chat, 
 
 ![Campus map](docs/campus-map.png)
 
+![Campus Town running](docs/town.png)
+
 ## Features
 
 - **Campus map** with a library, AI lab, cafeteria, faculty office and central lawn
