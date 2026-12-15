@@ -48,6 +48,11 @@ export default function PlayerDetails({
 
   const playerDescription = playerId && game.playerDescriptions.get(playerId);
 
+  const friendships = useQuery(
+    api.agent.friendship.list,
+    playerId ? { worldId, from: playerId } : 'skip',
+  );
+
   const startConversation = useSendInput(engineId, 'startConversation');
   const acceptInvite = useSendInput(engineId, 'acceptInvite');
   const rejectInvite = useSendInput(engineId, 'rejectInvite');
@@ -219,6 +224,18 @@ export default function PlayerDetails({
           <h2 className="bg-brown-700 text-base sm:text-lg text-center">
             {player.activity.description}
           </h2>
+        </div>
+      )}
+      {friendships && friendships.length > 0 && (
+        <div className="desc mt-6">
+          <div className="leading-tight -m-4 bg-brown-700 text-base sm:text-sm p-2">
+            <strong>Friendships</strong>
+            {friendships.map((f) => (
+              <p key={f.to}>
+                {game.playerDescriptions.get(f.to as GameId<'players'>)?.name}: {f.score}/100
+              </p>
+            ))}
+          </div>
         </div>
       )}
       <div className="desc my-6">

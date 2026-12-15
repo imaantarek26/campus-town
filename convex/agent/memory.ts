@@ -13,6 +13,8 @@ export const MEMORY_ACCESS_THROTTLE = 300_000; // In ms
 // We fetch 10x the number of memories by relevance, to have more candidates
 // for sorting by relevance + recency + importance.
 const MEMORY_OVERFETCH = 10;
+import { updateFriendship } from './friendship';
+
 const selfInternal = internal.agent.memory;
 
 export type Memory = Doc<'memories'>;
@@ -81,6 +83,9 @@ export async function rememberConversation(
     },
     embedding,
   });
+  for (const other of authors) {
+    await updateFriendship(ctx, worldId, player.id, other, content);
+  }
   await reflectOnMemories(ctx, worldId, playerId);
   return description;
 }

@@ -46,6 +46,12 @@ export const memoryTables = {
 
 export const agentTables = {
   ...memoryTables,
+  friendships: defineTable({
+    worldId: v.id('worlds'),
+    from: playerId,
+    to: playerId,
+    score: v.number(),
+  }).index('pair', ['worldId', 'from', 'to']),
   embeddingsCache: defineTable({
     textHash: v.bytes(),
     embedding: v.array(v.float64()),

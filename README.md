@@ -1,3 +1,19 @@
+# Campus Town
+
+A university campus where AI students and a lecturer live, chat and form friendships. All characters are fictional.
+
+Built on [AI Town](https://github.com/a16z-infra/ai-town) by a16z-infra (MIT license). What I changed:
+
+- A campus map: library, AI lab, cafeteria, faculty office and central lawn
+- A new cast of eight characters
+- Friendship scores that change after conversations and affect how characters talk
+
+![Campus map](docs/campus-map.png)
+
+The original setup instructions and asset credits follow. Use Node 22 or newer.
+
+---
+
 # AI Town 🏠💻💌
 
 [Live Demo](https://www.convex.dev/ai-town)
